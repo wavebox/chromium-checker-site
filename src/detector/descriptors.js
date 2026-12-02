@@ -7,11 +7,35 @@ import {
 } from './utils'
 
 // https://chromestatus.com/features
-// https://chromestatus.com/release-notes/158
+// https://chromestatus.com/release-notes/159
 export const descriptors = {
-  158: {
-    releaseDate: '2026-11-17 (scheduled)',
+  159: {
+    releaseDate: '2026-12-08 (scheduled)',
     isPreRelease: true,
+    tests: [
+      {
+        url: 'https://chromestatus.com/feature/5109912169480192',
+        name: 'Feature: WebTransportReceiveStream',
+        test: () => isFunction(window.WebTransportReceiveStream)
+      },
+      {
+        url: 'https://chromestatus.com/feature/5144333908049920',
+        name: 'Feature: CSS background layer count independence',
+        test: () => {
+          // The computed value keeps the author's layer count rather than truncating to background-image's
+          const $el = document.createElement('div')
+          document.body.appendChild($el)
+          $el.style.backgroundImage = 'none'
+          $el.style.backgroundPosition = '1px 1px, 2px 2px'
+          const value = window.getComputedStyle($el).backgroundPosition
+          $el.remove()
+          return value === '1px 1px, 2px 2px'
+        }
+      }
+    ]
+  },
+  158: {
+    releaseDate: '2026-11-17',
     tests: [
       {
         url: 'https://chromestatus.com/feature/5174965228929024',
