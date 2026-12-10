@@ -23,6 +23,7 @@ export const descriptors = {
         name: 'Feature: Regular expression buffer boundaries',
         test: () => {
           // Compile at runtime so older browsers can still load the bundle.
+          // eslint-disable-next-line prefer-regex-literals, no-invalid-regexp -- These escapes are new in Chromium 160.
           const pattern = new RegExp('\\Ax\\z', 'mu')
           return pattern.test('x') && !pattern.test('\nx\n')
         }
