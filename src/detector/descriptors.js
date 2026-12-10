@@ -7,11 +7,30 @@ import {
 } from './utils'
 
 // https://chromestatus.com/features
-// https://chromestatus.com/release-notes/159
+// https://chromestatus.com/release-notes/160
 export const descriptors = {
-  159: {
-    releaseDate: '2026-12-08 (scheduled)',
+  160: {
+    releaseDate: '2027-01-05 (scheduled)',
     isPreRelease: true,
+    tests: [
+      {
+        url: 'https://chromestatus.com/feature/5152215540039680',
+        name: 'Feature: CSS corner shorthand properties',
+        test: () => supportsCSSProp('cornerTopLeft')
+      },
+      {
+        url: 'https://chromestatus.com/feature/5187917373898752',
+        name: 'Feature: Regular expression buffer boundaries',
+        test: () => {
+          // Compile at runtime so older browsers can still load the bundle.
+          const pattern = new RegExp('\\Ax\\z', 'mu')
+          return pattern.test('x') && !pattern.test('\nx\n')
+        }
+      }
+    ]
+  },
+  159: {
+    releaseDate: '2026-12-08',
     tests: [
       {
         url: 'https://chromestatus.com/feature/5109912169480192',
